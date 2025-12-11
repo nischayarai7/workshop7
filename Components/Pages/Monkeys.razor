@@ -1,0 +1,75 @@
+﻿@page "/monkeys"
+
+<h2>Monkeys List</h2>
+
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+        @foreach (var monkey in monkeys)
+        {
+            <div style="
+                        width:250px;
+                        border:1px solid #ccc;
+                        padding:15px;
+                        border-radius:10px;
+                        text-align:center;
+                        box-shadow:2px 2px 8px rgba(0,0,0,0.1);">
+
+                <img src="@monkey.Image" alt="@monkey.Name"
+                     width="200"
+                     style="border-radius:8px;">
+
+                <h3 style="margin:10px 0 5px 0;">@monkey.Name</h3>
+                <p style="margin:0; font-size:14px;">@monkey.Location</p>
+            </div>
+        }
+    </div>
+}
+
+<p style="margin-top:20px;">
+    More Monkeys on this link:
+    <a href="https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/" target="_blank">
+        Click Here
+    </a>
+</p>
+
+@code {
+    // Plan (pseudocode):
+    // - Rename the field that held the list from `Monkeys` to `monkeys` to avoid name conflict
+    //   with the generated component class `Monkeys`.
+    // - Mark the Monkey properties as `required` so non-nullable warnings are satisfied.
+    // - Initialize the `monkeys` list with the existing data and update markup to use `monkeys`.
+
+    public class Monkey
+    {
+        public required string Name { get; set; }
+        public required string Location { get; set; }
+        public required string Image { get; set; }
+    }
+
+    List<Monkey> monkeys = new List<Monkey>
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        }
+    };
+}
